@@ -1,64 +1,127 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-labelledby="t d">
-<title id="t">ChuFei Wu (吳朱飛) — Backend &amp; Platform Engineer</title>
-<desc id="d">Career route map: research, delivery, operations and collaboration lines meeting at one engineer.</desc>
-<style>
-  .flow { fill: none; stroke: rgba(13,17,23,0.85); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 16; animation: flow 1.6s linear infinite; }
-  .track { fill: none; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
-  .pulse { animation: pulse 2.4s ease-out infinite; transform-origin: 72px 296px; }
-  @keyframes flow { to { stroke-dashoffset: -36; } }
-  @keyframes pulse { 0% { transform: scale(0.6); opacity: 0.9; } 80%, 100% { transform: scale(2); opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .flow, .pulse { animation: none; } }
-</style>
-<defs>
-  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="rgba(240,246,252,0.045)" stroke-width="1"/></pattern>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#161b22"/></linearGradient>
-  <radialGradient id="glow" cx="0.78" cy="0.5" r="0.45"><stop offset="0" stop-color="rgba(56,139,253,0.18)"/><stop offset="1" stop-color="rgba(56,139,253,0.18)" stop-opacity="0"/></radialGradient>
-</defs>
-<rect x="0.5" y="0.5" width="1199" height="329" rx="16" fill="url(#bg)" stroke="#30363d"/>
-<rect x="0.5" y="0.5" width="1199" height="329" rx="16" fill="url(#grid)"/>
-<rect x="0.5" y="0.5" width="1199" height="329" rx="16" fill="url(#glow)"/>
-<text x="64" y="86" fill="#d29a4a" font-family="'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif" font-size="22" font-weight="700" letter-spacing="10">吳朱飛</text>
-<text x="60" y="166" fill="#e6edf3" font-family="Georgia, 'Times New Roman', serif" font-size="86" font-weight="700" letter-spacing="-1.5">ChuFei Wu</text>
-<text x="64" y="208" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22">Backend &amp; Platform Engineer · Tainan, Taiwan</text>
-<rect x="64" y="230" width="197" height="32" rx="16" fill="rgba(240,246,252,0.06)" stroke="#30363d"/>
-<text x="78" y="251" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">event-driven systems</text>
-<rect x="271" y="230" width="163" height="32" rx="16" fill="rgba(240,246,252,0.06)" stroke="#30363d"/>
-<text x="285" y="251" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">contract testing</text>
-<rect x="444" y="230" width="129" height="32" rx="16" fill="rgba(240,246,252,0.06)" stroke="#30363d"/>
-<text x="458" y="251" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">platform ops</text>
-<circle cx="72" cy="296" r="5" fill="#2da44e"/><circle class="pulse" cx="72" cy="296" r="5" fill="none" stroke="#2da44e" stroke-width="2"/>
-<text x="86" y="301" fill="#2da44e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600">Open to backend &amp; platform roles</text>
-<g transform="translate(670 -45)">
-<path class="track" d="M260 210 L180 130 H40" stroke="#2f6fed"/><path class="flow" d="M260 210 L180 130 H40"/>
-<circle cx="180" cy="130" r="7" fill="#0d1117" stroke="#2f6fed" stroke-width="4"/>
-<text x="180" y="110" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">SOSELab</text>
-<circle cx="110" cy="130" r="7" fill="#0d1117" stroke="#2f6fed" stroke-width="4"/>
-<text x="110" y="110" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">CCTS</text>
-<circle cx="40" cy="130" r="9" fill="#2f6fed" stroke="#0d1117" stroke-width="3"/>
-<text x="40" y="110" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">APSEC 22</text>
-<path class="track" d="M260 210 L340 130 H480" stroke="#c7832f"/><path class="flow" d="M260 210 L340 130 H480"/>
-<circle cx="340" cy="130" r="7" fill="#0d1117" stroke="#c7832f" stroke-width="4"/>
-<text x="340" y="110" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">ITRI</text>
-<circle cx="410" cy="130" r="7" fill="#0d1117" stroke="#c7832f" stroke-width="4"/>
-<text x="410" y="110" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">PDAS</text>
-<circle cx="480" cy="130" r="9" fill="#c7832f" stroke="#0d1117" stroke-width="3"/>
-<text x="480" y="110" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">AKS</text>
-<path class="track" d="M260 210 L340 290 H480" stroke="#239072"/><path class="flow" d="M260 210 L340 290 H480"/>
-<circle cx="340" cy="290" r="7" fill="#0d1117" stroke="#239072" stroke-width="4"/>
-<text x="340" y="320" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">Docker</text>
-<circle cx="410" cy="290" r="7" fill="#0d1117" stroke="#239072" stroke-width="4"/>
-<text x="410" y="320" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">iDRAC</text>
-<circle cx="480" cy="290" r="9" fill="#239072" stroke="#0d1117" stroke-width="3"/>
-<text x="480" y="320" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">HomeLab</text>
-<path class="track" d="M260 210 L180 290 H40" stroke="#d2553f"/><path class="flow" d="M260 210 L180 290 H40"/>
-<circle cx="180" cy="290" r="7" fill="#0d1117" stroke="#d2553f" stroke-width="4"/>
-<text x="180" y="320" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">Flipper</text>
-<circle cx="110" cy="290" r="7" fill="#0d1117" stroke="#d2553f" stroke-width="4"/>
-<text x="110" y="320" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">lilac</text>
-<circle cx="40" cy="290" r="9" fill="#d2553f" stroke="#0d1117" stroke-width="3"/>
-<text x="40" y="320" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">15 PRs</text>
-<circle cx="260" cy="210" r="58" fill="#0d1117" stroke="#e6edf3" stroke-width="4"/>
-<circle cx="260" cy="210" r="48" fill="none" stroke="#30363d" stroke-opacity="0.35" stroke-dasharray="3 5"/>
-<text x="260" y="222" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="34" font-weight="800">DF</text>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" role="img" aria-labelledby="title desc">
+  <title id="title">ChuFei Wu (吳朱飛) — Backend &amp; Platform Engineer</title>
+  <desc id="desc">Restrained editorial engineering CV banner featuring a CCTS-inspired schematic tracing contract spans, observed runtime events, and state-model path verification.</desc>
+  <defs>
+    <linearGradient id="navy-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1926"/>
+      <stop offset="100%" stop-color="#122337"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Base deep ink navy sheet -->
+  <rect x="0.5" y="0.5" width="959" height="299" rx="12" fill="url(#navy-bg)" stroke="#253c54" stroke-width="1"/>
+
+  <!-- Subtle drafting corner ticks -->
+  <path d="M 18 28 V 18 H 28 M 932 18 H 942 V 28 M 18 272 V 282 H 28 M 932 282 H 942 V 272" fill="none" stroke="#f3efe6" stroke-opacity="0.14" stroke-width="1"/>
+
+  <!-- Left column: Editorial CV identity plate -->
+  <rect x="44" y="46" width="16" height="2.5" rx="1" fill="#de9062"/>
+  <text x="68" y="51" fill="#8fa2b5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="500" letter-spacing="0.9">TAINAN, TAIWAN · M.S. NTOU CSE</text>
+
+  <text x="44" y="106" fill="#f3efe6" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Liberation Serif', 'Noto Serif TC', serif" font-size="38" font-weight="600" letter-spacing="-0.4">ChuFei Wu<tspan dx="12" fill="#de9062" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', 'Noto Sans TC', 'Noto Sans CJK TC', 'Microsoft JhengHei', 'Liberation Sans', sans-serif" font-size="19" font-weight="500" letter-spacing="2.5">吳朱飛</tspan></text>
+
+  <line x1="44" y1="126" x2="96" y2="126" stroke="#de9062" stroke-width="1.75"/>
+
+  <text x="44" y="160" fill="#f3efe6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', 'Noto Sans TC', 'Noto Sans CJK TC', 'Microsoft JhengHei', 'Liberation Sans', sans-serif" font-size="18" font-weight="600">Backend &amp; Platform Engineer</text>
+  <text x="44" y="188" fill="#bcc8d4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', 'Noto Sans TC', 'Noto Sans CJK TC', 'Microsoft JhengHei', 'Liberation Sans', sans-serif" font-size="14.5" font-weight="400">Event-driven systems · Contract testing · Operations</text>
+
+  <line x1="44" y1="224" x2="424" y2="224" stroke="#f3efe6" stroke-opacity="0.14" stroke-width="1"/>
+  <text x="44" y="248" fill="#8fa2b5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="500">SOSELab (APSEC ’22) · ITRI / AKS · df.is-a.dev</text>
+
+  <!-- Right column: CCTS-inspired event-trace schematic plate -->
+  <rect x="456" y="28" width="472" height="244" rx="8" fill="#14263a" stroke="#27415c" stroke-width="1"/>
+
+  <!-- Plate header -->
+  <text x="476" y="52" fill="#8fa2b5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="1.0">CCTS · EVENT TRACE</text>
+  <text x="908" y="52" text-anchor="end" fill="#3fb8ac" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600">t₁ &lt; t₂ &lt; t₃</text>
+  <line x1="476" y1="64" x2="908" y2="64" stroke="#f3efe6" stroke-opacity="0.12" stroke-width="1"/>
+
+  <!-- Subtle horizontal lane dividers -->
+  <line x1="476" y1="126" x2="908" y2="126" stroke="#f3efe6" stroke-opacity="0.06" stroke-width="1"/>
+  <line x1="476" y1="191" x2="908" y2="191" stroke="#f3efe6" stroke-opacity="0.06" stroke-width="1"/>
+
+  <!-- Vertical dashed projection rails aligning contract, event, and state transitions -->
+  <line x1="624" y1="106" x2="624" y2="203" stroke="#f3efe6" stroke-opacity="0.20" stroke-width="1" stroke-dasharray="2 3"/>
+  <line x1="754" y1="106" x2="754" y2="203" stroke="#f3efe6" stroke-opacity="0.20" stroke-width="1" stroke-dasharray="2 3"/>
+  <line x1="884" y1="106" x2="884" y2="201" stroke="#f3efe6" stroke-opacity="0.20" stroke-width="1" stroke-dasharray="2 3"/>
+
+  <!-- Lane labels -->
+  <rect x="476" y="96" width="6" height="6" rx="1" fill="#de9062"/>
+  <text x="488" y="103" fill="#de9062" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.7">CONTRACT</text>
+
+  <circle cx="479" cy="159" r="3" fill="#f3efe6"/>
+  <text x="488" y="156" fill="#bcc8d4" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.7">OBSERVED</text>
+  <text x="488" y="170" fill="#bcc8d4" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.7">EVENTS</text>
+
+  <circle cx="479" cy="213" r="3.2" fill="none" stroke="#3fb8ac" stroke-width="1.5"/>
+  <text x="488" y="210" fill="#3fb8ac" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.7">STATE</text>
+  <text x="488" y="224" fill="#3fb8ac" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.7">CHECK</text>
+
+  <!-- Lane 1: Contract interaction spans -->
+  <line x1="629" y1="100" x2="746" y2="100" stroke="#de9062" stroke-width="1.5"/>
+  <path d="M 741 96.8 L 746.5 100 L 741 103.2" fill="none" stroke="#de9062" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="759" y1="100" x2="876" y2="100" stroke="#de9062" stroke-width="1.5"/>
+  <path d="M 871 96.8 L 876.5 100 L 871 103.2" fill="none" stroke="#de9062" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="620.5" y="96.5" width="7" height="7" rx="1" fill="#14263a" stroke="#de9062" stroke-width="1.5"/>
+  <rect x="750.5" y="96.5" width="7" height="7" rx="1" fill="#14263a" stroke="#de9062" stroke-width="1.5"/>
+  <rect x="880.5" y="96.5" width="7" height="7" rx="1" fill="#de9062" stroke="#de9062" stroke-width="1.5"/>
+
+  <text x="689" y="88" text-anchor="middle" fill="#de9062" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600">pact: req</text>
+  <text x="819" y="88" text-anchor="middle" fill="#de9062" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600">pact: ack</text>
+
+  <!-- Lane 2: Observed runtime event timeline -->
+  <line x1="590" y1="162" x2="906" y2="162" stroke="#8fa2b5" stroke-opacity="0.45" stroke-width="1"/>
+  <path d="M 902 159.2 L 907 162 L 902 164.8" fill="none" stroke="#8fa2b5" stroke-opacity="0.55" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <g stroke="#8fa2b5" stroke-opacity="0.30" stroke-width="1">
+    <line x1="602" y1="159" x2="602" y2="165"/>
+    <line x1="650" y1="159" x2="650" y2="165"/>
+    <line x1="702" y1="159" x2="702" y2="165"/>
+    <line x1="728" y1="159" x2="728" y2="165"/>
+    <line x1="780" y1="159" x2="780" y2="165"/>
+    <line x1="832" y1="159" x2="832" y2="165"/>
+    <line x1="858" y1="159" x2="858" y2="165"/>
+  </g>
+
+  <!-- Out-of-band / skipped runtime events -->
+  <circle cx="676" cy="162" r="3.5" fill="#14263a" stroke="#8fa2b5" stroke-opacity="0.7" stroke-width="1.2"/>
+  <circle cx="806" cy="162" r="3.5" fill="#14263a" stroke="#8fa2b5" stroke-opacity="0.7" stroke-width="1.2"/>
+
+  <!-- Ordered causal arcs matching the subsequence -->
+  <path d="M 624 157 Q 689 128 754 157" fill="none" stroke="#3fb8ac" stroke-width="1.65"/>
+  <path d="M 686.5 139.5 L 691.5 142.5 L 686.5 145.5" fill="none" stroke="#3fb8ac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 754 157 Q 819 128 884 157" fill="none" stroke="#3fb8ac" stroke-width="1.65"/>
+  <path d="M 816.5 139.5 L 821.5 142.5 L 816.5 145.5" fill="none" stroke="#3fb8ac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Matched event nodes -->
+  <circle cx="624" cy="162" r="7.5" fill="#006e65" fill-opacity="0.28" stroke="#14263a" stroke-width="1"/>
+  <circle cx="624" cy="162" r="4.5" fill="#3fb8ac"/>
+  <circle cx="754" cy="162" r="7.5" fill="#006e65" fill-opacity="0.28" stroke="#14263a" stroke-width="1"/>
+  <circle cx="754" cy="162" r="4.5" fill="#3fb8ac"/>
+  <circle cx="884" cy="162" r="7.5" fill="#006e65" fill-opacity="0.28" stroke="#14263a" stroke-width="1"/>
+  <circle cx="884" cy="162" r="4.5" fill="#3fb8ac"/>
+
+  <text x="624" y="182" text-anchor="middle" fill="#bcc8d4" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600">t₁</text>
+  <text x="754" y="182" text-anchor="middle" fill="#bcc8d4" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600">t₂</text>
+  <text x="884" y="182" text-anchor="middle" fill="#bcc8d4" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600">t₃</text>
+
+  <!-- Lane 3: State-model transition path -->
+  <line x1="636" y1="216" x2="739" y2="216" stroke="#3fb8ac" stroke-width="1.65"/>
+  <path d="M 734.5 212.5 L 740.5 216 L 734.5 219.5" fill="none" stroke="#3fb8ac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="766" y1="216" x2="867" y2="216" stroke="#3fb8ac" stroke-width="1.65"/>
+  <path d="M 862.5 212.5 L 868.5 216 L 862.5 219.5" fill="none" stroke="#3fb8ac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <circle cx="624" cy="216" r="11.5" fill="#14263a" stroke="#f3efe6" stroke-width="1.5"/>
+  <text x="624" y="220" text-anchor="middle" fill="#f3efe6" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">S0</text>
+
+  <circle cx="754" cy="216" r="11.5" fill="#006e65" fill-opacity="0.26" stroke="#3fb8ac" stroke-width="1.5"/>
+  <text x="754" y="220" text-anchor="middle" fill="#3fb8ac" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">S1</text>
+
+  <circle cx="884" cy="216" r="13.5" fill="#14263a" stroke="#3fb8ac" stroke-width="1.5"/>
+  <circle cx="884" cy="216" r="9.5" fill="#006e65" fill-opacity="0.26" stroke="#de9062" stroke-width="1.1"/>
+  <path d="M 879.5 216.2 L 882.7 219.4 L 888.8 212.8" fill="none" stroke="#3fb8ac" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Plate footer -->
+  <line x1="476" y1="241" x2="908" y2="241" stroke="#f3efe6" stroke-opacity="0.10" stroke-width="1"/>
+  <text x="476" y="260" fill="#8fa2b5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="500">consumer contract · ordered subsequence · path verified</text>
 </svg>

@@ -739,6 +739,7 @@ html[data-contrast] {
   background: linear-gradient(90deg, #333, #999);
 }
 
+.gallery-swatch[data-swatch='classic'] { background: linear-gradient(90deg, #f7f3ea, #10243a, #006e65, #a4532a); }
 .gallery-swatch[data-swatch='noir'] { background: linear-gradient(90deg, #050608, #d6a84f, #4fd7c7, #46d47c); }
 .gallery-swatch[data-swatch='linen'] { background: linear-gradient(90deg, #f4f1e8, #3d4348, #2f6f4f, #2458c5); }
 .gallery-swatch[data-swatch='glass'] { background: linear-gradient(90deg, #23282e, #3b82f6, #f59e0b, #e9eef4); }

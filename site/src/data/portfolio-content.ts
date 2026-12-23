@@ -22,7 +22,7 @@ export const timeline = [
   {
     period: 'ongoing',
     title: 'Home-lab and open source',
-    summary: 'Running a self-hosted home-lab and sending pull requests to public projects.',
+    summary: 'Running a self-hosted home-lab, maintaining public forks, and sending pull requests to other projects.',
   },
 ] as const;
 
@@ -40,9 +40,9 @@ export const designVariants = [
     key: 'classic',
     branch: 'master',
     name: 'Classic Profile',
-    thesis: 'A plain, single-column professional profile. The default homepage.',
-    palette: 'white, graphite, blue links',
-    effects: ['single column', 'reverse-chronological experience', 'citation-style publications'],
+    thesis: 'An engineering CV with selected work, experience, and citations. The default homepage.',
+    palette: 'warm paper, ink navy, teal, copper',
+    effects: ['CCTS event trace', 'reverse-chronological experience', 'citation-style publications'],
   },
   {
     key: 'noir',

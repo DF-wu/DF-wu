@@ -4,22 +4,16 @@ export const openSource = [
     url: 'https://github.com/stanley2058/lilac-mono',
     about: 'Lilac, an event-driven agent runtime.',
     year: '2026',
-    summary: 'Added the Exa and Tavily search providers and fixed several GitHub integration issues.',
+    summary: 'Search providers, GitHub webhook handling, a draft lost to Safari input methods, and a startup failure.',
     prs: [
+      { number: 40, type: 'Fix', title: 'Prevent startup failure on stored messages with more than 128 parts', url: 'https://github.com/stanley2058/lilac-mono/pull/40' },
+      { number: 39, type: 'Fix', title: 'Keep the draft when Safari confirms an IME composition with Enter', url: 'https://github.com/stanley2058/lilac-mono/pull/39' },
       { number: 36, type: 'Fix', title: 'UUID delivery identities for GitHub webhooks and workflow cancellation', url: 'https://github.com/stanley2058/lilac-mono/pull/36' },
       { number: 35, type: 'Feature', title: 'Link reply references on the configured GitHub host', url: 'https://github.com/stanley2058/lilac-mono/pull/35' },
       { number: 13, type: 'Fix', title: 'Prevent issue_comment self-trigger loops', url: 'https://github.com/stanley2058/lilac-mono/pull/13' },
       { number: 5, type: 'Cleanup', title: 'Follow-up cleanup for the Tavily endpoint change', url: 'https://github.com/stanley2058/lilac-mono/pull/5' },
       { number: 4, type: 'Feature', title: 'Custom Tavily API endpoint support', url: 'https://github.com/stanley2058/lilac-mono/pull/4' },
       { number: 1, type: 'Feature', title: 'Exa web search provider', url: 'https://github.com/stanley2058/lilac-mono/pull/1' },
-    ],
-  },
-  {
-    repo: 'stanley2058/lilac-ai-rag-dashboard',
-    url: 'https://github.com/stanley2058/lilac-ai-rag-dashboard',
-    year: '2026',
-    prs: [
-      { number: 1, type: 'Feature', title: 'Configurable OpenAI API base URL', url: 'https://github.com/stanley2058/lilac-ai-rag-dashboard/pull/1' },
     ],
   },
   {
@@ -38,6 +32,26 @@ export const openSource = [
     year: '2025',
     prs: [
       { number: 111, type: 'Docs', title: 'Fix Markdown table syntax in the documentation', url: 'https://github.com/yym68686/ChatGPT-Telegram-Bot/pull/111' },
+    ],
+  },
+  {
+    repo: 'is-a-dev/register',
+    url: 'https://github.com/is-a-dev/register',
+    about: 'Registry for .is-a.dev subdomains.',
+    year: '2025',
+    registration: true,
+    prs: [
+      { number: 19293, type: 'Registration', title: 'Register df.is-a.dev', url: 'https://github.com/is-a-dev/register/pull/19293' },
+    ],
+  },
+  {
+    repo: 'github-education-resources/GitHubGraduation-2022',
+    url: 'https://github.com/github-education-resources/GitHubGraduation-2022',
+    about: 'GitHub Education 2022 graduation yearbook.',
+    year: '2022',
+    registration: true,
+    prs: [
+      { number: 7039, type: 'Registration', title: 'Add my yearbook profile', url: 'https://github.com/github-education-resources/GitHubGraduation-2022/pull/7039' },
     ],
   },
   {
@@ -91,7 +105,7 @@ export const profile = {
     'Software engineer with a B.S. and M.S. in Computer Science and Engineering from National Taiwan Ocean University. My work centers on backend services, event-driven systems, deployment, and operations.',
     'My master\'s thesis at SOSELab produced CCTS, a contract testing service for event-driven microservices that checks Pact contracts, runtime event logs, and state models together.',
     'At ITRI I worked on the Personal Data Authorization System (PDAS) and a personal-data valuation and payment platform, deployed on Azure Kubernetes Service.',
-    'I also run and maintain a home-lab of 30+ self-hosted services.',
+    'I also run a home-lab of 30+ self-hosted services and maintain two public forks: CapsWriter-Offline-Container for speech-to-text and Catalina Mono, an event-driven agent runtime.',
   ],
 
   education: {
@@ -102,6 +116,9 @@ export const profile = {
     advisor: 'Prof. Shang-Pin Ma',
     lab: 'SOSELAB — Service-Oriented Software Engineering Laboratory',
     thesis: 'Contract testing for event-driven microservice systems (CCTS)',
+    thesisTitleZh: '事件驅動微服務系統之契約測試及端到端測試方法研究',
+    thesisTitleEn: 'Study on Contract Testing and End-to-End Testing for Event-driven Microservice Systems',
+    thesisUrl: 'https://hdl.handle.net/11296/2qgj97',
   },
 
   lab: {
@@ -111,8 +128,8 @@ export const profile = {
     description:
       'SOSELab studies software engineering techniques and service-oriented computing applications, with research directions that include microservice testing, monitoring, retrieval/search, service-oriented architecture, and chatbot application architecture.',
     advisor: 'Prof. Shang-Pin Ma',
-    advisorUrl: 'https://soselab.cs.ntou.edu.tw/director/',
-    thesisRecord: '碩士論文：事件驅動微服務系統之契約測試暨端到端測試研究 · 2022/7',
+    advisorUrl: 'https://ntou-soselab.github.io/SOSELab/director.html',
+    thesisRecord: '碩士論文：事件驅動微服務系統之契約測試及端到端測試方法研究 · 2022/7',
     publicationRecord:
       'SOSELab publication records list the CCTS APSEC 2022 work, the TCSE 2022 Best Chinese Paper, NCS 2021 personal-data valuation/payment work, and ICS 2020 PDAS work.',
     researchDirections: [
@@ -132,6 +149,8 @@ export const profile = {
       publisher: 'IEEE',
       year: 2022,
       location: 'Virtual',
+      pages: '467–471',
+      doi: '10.1109/APSEC57359.2022.00064',
       url: 'https://ieeexplore.ieee.org/document/10043304/',
       abstract:
         'Introduces CCTS (Composite Contract Testing Service), a testing tool for event-driven microservices. Combines consumer-driven contract testing with event-driven state models to record state transitions of event exchange between services and automatically retrieve possible transition paths.',
@@ -209,16 +228,16 @@ export const profile = {
   },
 
   stats: {
-    snapshotDate: '2026-11-16',
-    publicRepos: 132,
-    nonForkRepos: 80,
-    yearlyContributions: 605,
-    yearlyCommits: 567,
-    mergedPRs: 180,
-    externalPRs: 15,
+    snapshotDate: '2026-12-23',
+    publicRepos: 133,
+    nonForkRepos: 51,
+    yearlyContributions: 2721,
+    yearlyCommits: 562,
+    mergedPRs: 171,
+    externalPRs: 16,
     ieeepapers: 2,
     publications: 5,
-    ossProjects: 5,
+    ossProjects: 7,
     homeLabServices: '30+',
     cctsLoc: '8k+',
     pdasLoc: '40k+',
@@ -238,14 +257,39 @@ export const profile = {
     ],
   },
 
+  // Entries with `problem` are the featured work on the Classic page; the rest are listed briefly.
   projects: [
     {
       name: 'CCTS',
       url: 'https://github.com/DF-wu/CCTS',
-      stack: 'Java · Spring Boot · RabbitMQ · MongoDB',
+      stack: 'Java · Spring Boot · RabbitMQ · MongoDB · Pact',
       description:
         'Composite Contract Testing Service, my thesis system and the implementation behind the APSEC 2022 paper. It checks event-driven microservices against Pact contracts, recorded event sequences, and state models to find missing transitions and execution failures.',
       highlight: 'APSEC 2022 · TCSE Best Chinese Paper · 8k+ LOC',
+      problem:
+        'Two services can agree on every message format and still run in the wrong order. Contract tests alone do not see that.',
+      built:
+        'A Spring Boot service that enumerates the paths in a YAML state model, checks each step against the Pact Broker, then looks for the same path in the recorded RabbitMQ events.',
+      evidence: [
+        { text: 'APSEC 2022 paper', url: 'https://ieeexplore.ieee.org/document/10043304/' },
+        { text: 'TCSE 2022 Best Chinese Paper', url: 'https://ntou-soselab.github.io/SOSELab/publications.html' },
+        { text: 'runnable checkout example', url: 'https://github.com/DF-wu/CCTS/blob/master/doc/reproduction.md' },
+      ],
+    },
+    {
+      name: 'CapsWriter-Offline-Container',
+      url: 'https://github.com/DF-wu/CapsWriter-Offline-Container',
+      stack: 'Python · Docker · CPU/GPU inference · OpenAI-compatible API',
+      description:
+        'Maintained fork of an offline voice input tool, packaged as a container so it can run as a shared speech-to-text service on a NAS. Supports CPU/GPU inference and an OpenAI-compatible transcription endpoint.',
+      highlight: 'Maintained fork · fork-v4.0.0 released',
+      problem:
+        'Running a separate speech model on every client duplicates the work. A single server can handle dictation for several machines.',
+      built:
+        'A maintained fork that runs recognition as a Docker server on CPU or GPU, with an OpenAI-compatible transcription API and web, command-line and terminal clients.',
+      evidence: [
+        { text: 'fork-v4.0.0 release, December 2026', url: 'https://github.com/DF-wu/CapsWriter-Offline-Container/releases/tag/fork-v4.0.0' },
+      ],
     },
     {
       name: 'HideReplier',
@@ -253,7 +297,37 @@ export const profile = {
       stack: 'Go · Vite · MongoDB · Docker · Fly.io',
       description:
         'Anonymous reply bot for the NTOU CS Discord server. Started as a Java/Spring Boot course project, later rewritten in Go with a Vite frontend. Runs on Fly.io with one shared vCPU and 256 MB RAM.',
-      highlight: 'Java → Go rewrite · 256MB runtime · 10 stars',
+      highlight: 'Java → Go rewrite · 256MB runtime',
+      problem:
+        'The anonymous reply bot for the NTOU CS Discord server had to fit on one shared vCPU with 256 MB of memory.',
+      built:
+        'First a Java and Spring Boot course project, then a Go rewrite that streams history from MongoDB, serves precompressed assets and caps its connection pool and heap.',
+      evidence: [
+        { text: 'runtime notes in the README', url: 'https://github.com/DF-wu/HideReplier#runtime-footprint' },
+      ],
+    },
+    {
+      name: 'iDRACFanSpeedControl',
+      url: 'https://github.com/DF-wu/iDRACFanSpeedControl',
+      stack: 'Shell · Docker · IPMI · ESXi · NVIDIA',
+      description:
+        'Fan controller for Dell PowerEdge servers. Sets fan speed through iDRAC/IPMI based on iDRAC, NVMe, Linux disk, and NVIDIA GPU temperatures. Runs in Docker.',
+      highlight: 'Dell R730xd tested · fail-safe fan speed',
+      problem:
+        'iDRAC sensor readings alone may not cover the NVMe drives, disks and GPUs in a PowerEdge server.',
+      built:
+        'A containerized controller that reads iDRAC, NVMe, disk and GPU temperatures, sets fan duty over IPMI, and falls back to a protective speed when a required sensor goes missing.',
+      evidence: [
+        { text: 'tested on R730xd; setup and recovery guide', url: 'https://github.com/DF-wu/iDRACFanSpeedControl#readme' },
+      ],
+    },
+    {
+      name: 'catalina-mono',
+      url: 'https://github.com/DF-wu/catalina-mono',
+      stack: 'TypeScript · Bun · Redis Streams · SQLite',
+      description:
+        'My independently maintained fork of stanley2058/lilac-mono, an event-driven agent runtime. The fork adds its own Telegram surface, image generation, and deployment automation. Pull requests merged into Lilac Mono itself are listed separately as open source contributions.',
+      highlight: 'Maintained fork of lilac-mono',
     },
     {
       name: 'myServices',
@@ -264,20 +338,12 @@ export const profile = {
       highlight: '30+ services · real operating environment',
     },
     {
-      name: 'iDRACFanSpeedControl',
-      url: 'https://github.com/DF-wu/iDRACFanSpeedControl',
-      stack: 'Shell · Docker · IPMI · ESXi · NVIDIA',
+      name: 'Skills',
+      url: 'https://github.com/DF-wu/Skills',
+      stack: 'Python · Go · Shell',
       description:
-        'Fan controller for Dell PowerEdge servers. Sets fan speed through iDRAC/IPMI based on iDRAC, NVMe, and NVIDIA GPU temperatures. Runs in Docker.',
-      highlight: 'Dell R730XD tested · 10 stars',
-    },
-    {
-      name: 'CapsWriter-Offline-Container',
-      url: 'https://github.com/DF-wu/CapsWriter-Offline-Container',
-      stack: 'Python · Docker · CPU/GPU inference · OpenAI API',
-      description:
-        'Maintained fork of an offline voice input tool, packaged as a container so it can run as a shared speech-to-text service on a NAS. Supports CPU/GPU inference and an OpenAI-compatible transcription endpoint.',
-      highlight: 'Maintained fork · fork-v2.1.0 released',
+        'Skills for AI coding agents. Most ship the command-line tool next to the instructions, including a Nextcloud client and a file publisher.',
+      highlight: 'Tools and their agent instructions in one repository',
     },
   ],
 
@@ -339,8 +405,8 @@ export const profile = {
     { label: 'Resume PDF', url: 'https://github.com/DF-wu/resume/blob/main/CHUFEIWU_Resume.pdf' },
     { label: 'GitHub API profile snapshot', url: 'https://api.github.com/users/DF-wu' },
     { label: 'SOSELab website', url: 'https://soselab.cs.ntou.edu.tw/' },
-    { label: 'SOSELab lab members', url: 'https://soselab.cs.ntou.edu.tw/lab-members/' },
-    { label: 'SOSELab publications', url: 'https://soselab.cs.ntou.edu.tw/publications/' },
+    { label: 'SOSELab lab members', url: 'https://ntou-soselab.github.io/SOSELab/people.html' },
+    { label: 'SOSELab publications', url: 'https://ntou-soselab.github.io/SOSELab/publications.html' },
     { label: 'CCTS repository', url: 'https://github.com/DF-wu/CCTS' },
     { label: 'IEEE APSEC 2022 paper', url: 'https://ieeexplore.ieee.org/document/10043304/' },
     { label: 'IEEE ICS 2020 paper', url: 'https://ieeexplore.ieee.org/document/9359082/' },

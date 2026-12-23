@@ -4,8 +4,8 @@
 
 A personal portfolio site for ChuFei Wu (DF Wu), built with Astro. The root URL (`/`) renders one **default style** chosen at build time via an environment variable, while every style stays browsable on the same deployment:
 
-- `/` — the deployed default style (set by `PORTFOLIO_STYLE`, falls back to `atlas`)
-- `/styles/` — a gallery page comparing all ten design variants
+- `/` — the deployed default style (set by `PORTFOLIO_STYLE`, falls back to `classic`)
+- `/styles/` — a gallery page comparing all eleven design variants
 - `/styles/<key>/` — a live preview of each variant (e.g. `/styles/noir/`)
 - `/api/*.json` — static JSON endpoints (profile, projects, metrics, styles, search, feed, OpenAPI)
 
@@ -32,11 +32,11 @@ Under **Settings > Environment Variables**, add:
 
 | Name | Value | Scope |
 |:---|:---|:---|
-| `PORTFOLIO_STYLE` | one of `noir`, `linen`, `glass`, `ink`, `dusk`, `atlas`, `signal`, `forge`, `observatory`, `archive` | Production (+ Preview + Development if desired) |
+| `PORTFOLIO_STYLE` | one of `classic`, `noir`, `linen`, `glass`, `ink`, `dusk`, `atlas`, `signal`, `forge`, `observatory`, `archive` | Production (+ Preview + Development if desired) |
 
-Default (if unset) is `atlas`. Invalid values fall back to `noir`.
+Default (if unset) is `classic`. Invalid values also fall back to `classic`.
 
-This only controls what `/` shows — all ten variants remain reachable under `/styles/<key>/` in the same deploy.
+This only controls what `/` shows — all eleven variants remain reachable under `/styles/<key>/` in the same deploy.
 
 ### 3. Deploy
 
@@ -53,10 +53,11 @@ Click **Deploy**. Vercel builds once and serves `/` as your chosen style plus th
 
 No code changes needed. To just *look at* another style, no redeploy is needed at all — open `/styles/` and pick one.
 
-## The 10 Styles
+## The 11 Styles
 
 | Style | Name | Thesis |
 |:---|:---|:---|
+| `classic` | Classic Profile | Engineering CV with selected work, experience, and citations. The default homepage. |
 | `noir` | Noir Systems Dossier | High-contrast operational dossier for backend/platform credibility. |
 | `linen` | Linen Editorial Portfolio | Quiet editorial page for maintainability and human-readable engineering. |
 | `glass` | Glass Runtime Surface | Translucent runtime dashboard with live-link exploration. |
@@ -68,7 +69,7 @@ No code changes needed. To just *look at* another style, no redeploy is needed a
 | `observatory` | Observatory Analytics Lab | Data-rich analytics page for publications, contributions, and role fit. |
 | `archive` | Archive Knowledge Journal | Premium blog/editorial archive for long-form engineering narrative. |
 
-All ten render the same content (hero, about, education, publications, research highlights, stats, stack, projects, experience, open source, role fit, ramp-up, interests, contact) plus the shared intelligence section. Only the visual treatment differs. Full design rationale lives in `designs/`.
+All of them read the same data files. Layout, visual treatment, and the sections shown differ. Full design rationale lives in `designs/`.
 
 ## Local Development
 
@@ -76,7 +77,7 @@ All ten render the same content (hero, about, education, publications, research 
 cd site
 npm install
 
-# Choose a default style for local dev (optional — atlas otherwise)
+# Choose a default style for local dev (optional — classic otherwise)
 PORTFOLIO_STYLE=noir npm run dev
 ```
 
@@ -93,7 +94,7 @@ Edit this file to change:
 - Publications (title, authors, venue, year, DOI, abstract)
 - Research highlights
 - Skills (languages, frameworks, infrastructure, data, practices)
-- Projects (5 featured)
+- Projects (entries with `problem` are featured on Classic)
 - Experience (roles with dates)
 - Open source contributions
 - Role fit matrix
@@ -101,7 +102,7 @@ Edit this file to change:
 - Interests / beyond-code
 - Social links and email
 
-Shared narrative content (insight articles, design variant metadata, API catalog, timeline) lives in `site/src/data/portfolio-content.ts`. All ten styles automatically reflect changes to either file.
+Shared narrative content (insight articles, design variant metadata, API catalog, timeline) lives in `site/src/data/portfolio-content.ts`. All styles automatically reflect changes to either file.
 
 ## Adding a New Publication
 
@@ -171,7 +172,7 @@ site/
 
 1. At build time, `resolveStyle()` in `src/data/profile.ts` reads `import.meta.env.PORTFOLIO_STYLE`.
 2. `src/pages/index.astro` renders only the matching component at `/`.
-3. `src/pages/styles/[style].astro` statically generates all ten previews regardless of the env var.
+3. `src/pages/styles/[style].astro` statically generates all eleven previews regardless of the env var.
 4. Each page links its matching CSS file (`/styles/<style>.css`), which `@import`s the shared `global.css`.
 
 ## Notes

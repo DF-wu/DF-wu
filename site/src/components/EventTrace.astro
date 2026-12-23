@@ -1,0 +1,86 @@
+---
+// The two-message checkout fixture from the CCTS repository (examples/checkout), as an ordered and a reversed run.
+// Same events and contracts in both; only the order differs, so only the event check changes.
+const runs = [
+  {
+    key: 'ordered',
+    label: 'In order',
+    events: [
+      { id: 'request-payment', from: 'order' },
+      { id: 'confirm-payment', from: 'payment' },
+    ],
+    states: [
+      { name: 'Checkout opened', y: 52, reached: true },
+      { name: 'Payment requested', y: 98, reached: true },
+      { name: 'Checkout confirmed', y: 144, reached: true },
+    ],
+    passed: true,
+    verdict: 'Every state reached',
+    alt: 'Order sends request-payment to payment, then payment sends confirm-payment to order. The model moves from Checkout opened to Payment requested to Checkout confirmed.',
+  },
+  {
+    key: 'reversed',
+    label: 'Reversed',
+    events: [
+      { id: 'confirm-payment', from: 'payment' },
+      { id: 'request-payment', from: 'order' },
+    ],
+    states: [
+      { name: 'Checkout opened', y: 52, reached: true },
+      { name: 'Payment requested', y: 144, reached: true },
+      { name: 'Checkout confirmed', y: 184, reached: false },
+    ],
+    passed: false,
+    verdict: 'No confirmation after the request',
+    alt: 'Payment sends confirm-payment to order before order sends request-payment. The model reaches Payment requested, and Checkout confirmed is never reached.',
+  },
+];
+---
+
+<figure class="trace">
+  <fieldset class="trace-switch">
+    <legend>Checkout events</legend>
+    {runs.map((run, i) => (
+      <label><input type="radio" name="trace-run" value={run.key} checked={i === 0} />{run.label}</label>
+    ))}
+  </fieldset>
+
+  {runs.map((run) => (
+    <div class="trace-run" data-run={run.key}>
+      <svg viewBox="0 0 372 204" role="img" aria-label={run.alt}>
+        <text x="28" y="16" text-anchor="middle">order</text>
+        <text x="184" y="16" text-anchor="middle">payment</text>
+        <text x="226" y="16">state model</text>
+        <path class="trace-lifeline" d="M28 26V196M184 26V196" />
+        <path class="trace-model" d={`M232 52V${run.states[2].reached ? 144 : run.states[1].y}`} />
+        {!run.states[2].reached && <path class="trace-model trace-missing" d={`M232 ${run.states[1].y}V${run.states[2].y}`} />}
+        {run.events.map((event, i) => {
+          const y = 98 + i * 46;
+          const right = event.from === 'order';
+          return (
+            <g>
+              <text class="trace-event" x="106" y={y - 8} text-anchor="middle">{event.id}</text>
+              <path class="trace-message" d={right ? `M28 ${y}H182M175 ${y - 4}L182 ${y}L175 ${y + 4}` : `M184 ${y}H30M37 ${y - 4}L30 ${y}L37 ${y + 4}`} />
+              <circle class="trace-origin" cx={right ? 28 : 184} cy={y} r="3.5" />
+            </g>
+          );
+        })}
+        {run.states.map((state) => (
+          <g class={state.reached ? undefined : 'trace-unreached'}>
+            <circle class="trace-state" cx="232" cy={state.y} r="4.5" />
+            <text x="246" y={state.y + 4.5}>{state.name}</text>
+          </g>
+        ))}
+      </svg>
+      <dl class="trace-checks">
+        <div><dt>Contracts</dt><dd>Both messages verified</dd><dd class="is-pass">Pass</dd></div>
+        <div><dt>Events</dt><dd>{run.verdict}</dd><dd class={run.passed ? 'is-pass' : 'is-fail'}>{run.passed ? 'Pass' : 'Fail'}</dd></div>
+      </dl>
+    </div>
+  ))}
+
+  <figcaption>
+    Drawn from the <a href="https://github.com/DF-wu/CCTS/tree/master/examples/checkout" target="_blank" rel="noopener">checkout example</a>
+    in the CCTS repository, which uses synthetic events.
+  </figcaption>
+</figure>

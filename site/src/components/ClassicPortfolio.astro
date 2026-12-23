@@ -1,4 +1,5 @@
 ---
+import EventTrace from './EventTrace.astro';
 import { openSource, profile } from '../data/profile';
 
 const ownNames = new Set(['Chu-Fei Wu', '吳朱飛']);
@@ -7,97 +8,148 @@ const skillGroups = [
   { label: 'Languages', items: profile.skills.languages },
   { label: 'Frameworks', items: profile.skills.frameworks },
   { label: 'Infrastructure', items: profile.skills.infrastructure },
-  { label: 'Data & messaging', items: profile.skills.data },
+  { label: 'Data and messaging', items: profile.skills.data },
+  { label: 'Practice', items: profile.skills.practices },
 ];
 
-const links = [
-  { label: profile.links.emailAddress, href: profile.links.email },
-  { label: 'GitHub', href: profile.links.github },
-  { label: 'LinkedIn', href: profile.links.linkedin },
-  { label: 'Resume (PDF)', href: profile.links.resume },
-  { label: 'Mastodon', href: profile.links.mastodon },
+const contacts = [
+  { label: 'CV', text: 'Résumé (PDF)', href: profile.links.resume },
+  { label: 'Email', text: profile.links.emailAddress, href: profile.links.email },
+  { label: 'GitHub', text: 'DF-wu', href: profile.links.github },
+  { label: 'LinkedIn', text: 'chufei-wu', href: profile.links.linkedin },
+  { label: 'Mastodon', text: '@df@g0v.social', href: profile.links.mastodon },
 ];
+
+const sections = [
+  { id: 'projects', label: 'Selected work' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'research', label: 'Research' },
+  { id: 'open-source', label: 'Open source' },
+  { id: 'skills', label: 'Skills' },
+];
+
+const featured = profile.projects.filter((project) => 'problem' in project);
+const maintained = profile.projects.filter((project) => !('problem' in project));
+const contributions = openSource.filter((project) => !('registration' in project));
+const registrations = openSource.filter((project) => 'registration' in project);
 ---
 
 <div class="cv">
   <header class="cv-header">
-    <img
-      class="cv-avatar"
-      src="https://github.com/DF-wu.png?size=160"
-      alt="Photo of ChuFei Wu"
-      width="80"
-      height="80"
-      loading="eager"
-    />
     <div class="cv-identity">
-      <h1>{profile.fullName} <span lang="zh-Hant">{profile.nameZh}</span></h1>
-      <p class="cv-role">{profile.title} · {profile.location}</p>
-      <p class="cv-status">Open to backend and platform engineering roles.</p>
-      <ul class="cv-links">
-        {links.map((link) => (
-          <li>
-            <a href={link.href} target={link.href.startsWith('mailto:') ? undefined : '_blank'} rel="noopener">{link.label}</a>
-          </li>
-        ))}
-      </ul>
+      <h1>DF <span class="cv-slash" aria-hidden="true">/</span> {profile.fullName} <span lang="zh-Hant">{profile.nameZh}</span></h1>
+      <p class="cv-role">{profile.title}, {profile.location}</p>
+      <div class="cv-intro" id="about">
+        <p>
+          I build backend services and look after the systems they run on. My master's thesis became CCTS, a tool that
+          checks whether event-driven services kept their contracts and did things in the right order. At ITRI I helped
+          deliver a personal-data authorization and payment platform on Azure Kubernetes Service.
+        </p>
+        <p>
+          Now I maintain internal systems for a CNC manufacturer, run a home-lab of 30+ services, and maintain a
+          speech-to-text server you can host yourself. I am open to backend and platform engineering roles.
+        </p>
+      </div>
     </div>
+    <dl class="cv-contact">
+      {contacts.map((item) => (
+        <div>
+          <dt>{item.label}</dt>
+          <dd><a href={item.href} target={item.href.startsWith('mailto:') ? undefined : '_blank'} rel="noopener">{item.text}</a></dd>
+        </div>
+      ))}
+    </dl>
   </header>
 
+  <nav class="cv-nav" aria-label="Sections">
+    <ul>
+      {sections.map((section) => <li><a href={`#${section.id}`}>{section.label}</a></li>)}
+    </ul>
+  </nav>
+
   <main>
-    <section class="cv-section" aria-labelledby="about">
-      <h2 id="about">About</h2>
-      <div class="cv-body prose">
-        {profile.about.map((text) => <p>{text}</p>)}
+    <section class="cv-section" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Selected work</h2>
+      <div class="cv-body">
+        <ul class="cv-entries cv-work">
+          {featured.map((project) => (
+            <li class={project.name === 'CCTS' ? 'has-trace' : undefined}>
+              <div class="work-text">
+                <h3><a href={project.url} target="_blank" rel="noopener">{project.name}</a></h3>
+                <p class="entry-meta">{project.stack.replaceAll(' · ', ', ')}</p>
+                {'problem' in project && (
+                  <dl class="work-points">
+                    <div><dt>Problem</dt><dd>{project.problem}</dd></div>
+                    <div><dt>Built</dt><dd>{project.built}</dd></div>
+                    <div>
+                      <dt>Proof</dt>
+                      <dd>{project.evidence.map((item, i) => (<>{i > 0 && ', '}<a href={item.url} target="_blank" rel="noopener">{item.text}</a></>))}</dd>
+                    </div>
+                  </dl>
+                )}
+              </div>
+              {project.name === 'CCTS' && <EventTrace />}
+            </li>
+          ))}
+        </ul>
+
+        <h3 class="cv-subhead">Also maintained</h3>
+        <dl class="cv-rows">
+          {maintained.map((project) => (
+            <div>
+              <dt><a href={project.url} target="_blank" rel="noopener">{project.name}</a></dt>
+              <dd>{project.description}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
 
-    <section class="cv-section" aria-labelledby="experience">
-      <h2 id="experience">Experience</h2>
-      <ol class="cv-body cv-entries">
+    <section class="cv-section" id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+      <ol class="cv-body cv-dated">
         {profile.experience.map((item) => (
           <li>
-            <div class="entry-head">
+            <p class="entry-date">{item.period}</p>
+            <div>
               <h3>{item.role}</h3>
-              <span class="entry-date">{item.period}</span>
+              <p class="entry-meta">{item.org.replace(' · ', ', ')}</p>
+              <p>{item.summary}</p>
             </div>
-            <p class="entry-org">{item.org}</p>
-            <p>{item.summary}</p>
           </li>
         ))}
       </ol>
     </section>
 
-    <section class="cv-section" aria-labelledby="education">
-      <h2 id="education">Education</h2>
-      <div class="cv-body cv-entries">
-        <div>
-          <div class="entry-head">
-            <h3>{profile.education.degree}</h3>
-            <span class="entry-date">{profile.education.graduated}</span>
-          </div>
-          <p class="entry-org">{profile.education.school}</p>
-          <p>
-            <a href={profile.lab.url} target="_blank" rel="noopener">SOSELab</a> (Service-Oriented Software Engineering Lab),
-            advised by <a href={profile.lab.advisorUrl} target="_blank" rel="noopener">{profile.education.advisor}</a>.
-          </p>
-          <p>
-            Master's thesis: <span lang="zh-Hant">事件驅動微服務系統之契約測試暨端到端測試研究</span>
-            (Contract testing and end-to-end testing for event-driven microservice systems), 2022.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="cv-section" aria-labelledby="publications">
-      <h2 id="publications">Publications</h2>
+    <section class="cv-section" id="research" aria-labelledby="research-title">
+      <h2 id="research-title">Research</h2>
       <div class="cv-body">
-        <h3 class="cv-subhead">International (IEEE)</h3>
+        <div class="cv-dated" id="education">
+          <div>
+            <p class="entry-date">{profile.education.graduated.replace(' - ', ' – ')}</p>
+            <div>
+              <h3>{profile.education.degree}</h3>
+              <p class="entry-meta">{profile.education.school}</p>
+              <p>
+                <a href={profile.lab.url} target="_blank" rel="noopener">SOSELab</a> (Service-Oriented Software Engineering
+                Laboratory), advised by <a href={profile.lab.advisorUrl} target="_blank" rel="noopener">{profile.education.advisor}</a>.
+              </p>
+              <p>
+                Master's thesis: <a href={profile.education.thesisUrl} target="_blank" rel="noopener" lang="zh-Hant">{profile.education.thesisTitleZh}</a>{' '}
+                ({profile.education.thesisTitleEn}), 2022.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="cv-subhead" id="publications">International publications (IEEE)</h3>
         <ol class="cv-pubs">
           {profile.publications.map((paper) => (
             <li>
-              <span class="pub-authors">{paper.authors.map((author, i) => (<>{ownNames.has(author) ? <strong>{author}</strong> : author}{i < paper.authors.length - 1 ? ', ' : ''}</>))}</span>.{' '}
+              {paper.authors.map((author, i) => (<>{ownNames.has(author) ? <strong>{author}</strong> : author}{i < paper.authors.length - 1 ? ', ' : ''}</>))}.{' '}
               <a href={paper.url} target="_blank" rel="noopener">{paper.title}</a>.{' '}
-              <span class="pub-venue">{paper.venue}, {paper.year}.</span>
+              <span class="pub-venue">{paper.venue}, {paper.year}{'pages' in paper && `, pp. ${paper.pages}`}.</span>
+              {'doi' in paper && <>{' '}<a class="pub-doi" href={`https://doi.org/${paper.doi}`} target="_blank" rel="noopener">doi:{paper.doi}</a></>}
             </li>
           ))}
         </ol>
@@ -106,61 +158,50 @@ const links = [
         <ol class="cv-pubs">
           {profile.domesticPublications.map((paper) => (
             <li>
-              <span class="pub-authors">{paper.authors.map((author, i) => (<>{ownNames.has(author) ? <strong>{author}</strong> : author}{i < paper.authors.length - 1 ? '、' : ''}</>))}</span>.{' '}
+              <span lang="zh-Hant">{paper.authors.map((author, i) => (<>{ownNames.has(author) ? <strong>{author}</strong> : author}{i < paper.authors.length - 1 ? '、' : ''}</>))}</span>.{' '}
               <span lang="zh-Hant">{paper.title}</span> ({paper.titleEn}).{' '}
               <span class="pub-venue">{paper.venue}.</span>
-              {paper.award && <span class="pub-award">{paper.award}</span>}
+              {'award' in paper && <strong class="pub-award">{paper.award.replace(' · ', ' ')}</strong>}
             </li>
           ))}
         </ol>
       </div>
     </section>
 
-    <section class="cv-section" aria-labelledby="projects">
-      <h2 id="projects">Projects</h2>
-      <ul class="cv-body cv-entries">
-        {profile.projects.map((project) => (
-          <li>
-            <div class="entry-head">
-              <h3><a href={project.url} target="_blank" rel="noopener">{project.name}</a></h3>
-            </div>
-            <p class="entry-org">{project.stack}</p>
-            <p>{project.description}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <section class="cv-section" aria-labelledby="open-source">
-      <h2 id="open-source">Open source</h2>
+    <section class="cv-section" id="open-source" aria-labelledby="open-source-title">
+      <h2 id="open-source-title">Open source</h2>
       <div class="cv-body">
         <p class="cv-note">Merged pull requests to repositories I do not own, grouped by project.</p>
-        <ul class="cv-entries cv-oss">
-          {openSource.map((project) => (
+        <ul class="cv-dated cv-oss">
+          {contributions.map((project) => (
             <li>
-              <div class="entry-head">
+              <p class="entry-date">{project.year}</p>
+              <div>
                 <h3><a href={project.url} target="_blank" rel="noopener">{project.repo}</a></h3>
-                <span class="entry-date">{project.year}</span>
+                <p class="entry-meta">{project.about}</p>
+                {'summary' in project && <p>{project.summary}</p>}
+                <ul class="cv-prs">
+                  {project.prs.map((item) => (
+                    <li>
+                      <a href={item.url} target="_blank" rel="noopener" aria-label={`Pull request ${item.number}`}>#{item.number}</a>
+                      <span>{item.title}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              {'about' in project && <p class="entry-org">{project.about}</p>}
-              {'summary' in project && <p>{project.summary}</p>}
-              <ul class="cv-prs">
-                {project.prs.map((item) => (
-                  <li>
-                    <a href={item.url} target="_blank" rel="noopener">#{item.number}</a>
-                    <span>{item.title}</span>
-                  </li>
-                ))}
-              </ul>
             </li>
           ))}
         </ul>
+        <p class="cv-note cv-registrations">
+          Two more merged pull requests are registrations, not code:{' '}
+          {registrations.map((project, i) => (<>{i > 0 && ' and '}<a href={project.prs[0].url} target="_blank" rel="noopener">{project.repo} #{project.prs[0].number}</a></>))}.
+        </p>
       </div>
     </section>
 
-    <section class="cv-section" aria-labelledby="skills">
-      <h2 id="skills">Skills</h2>
-      <dl class="cv-body cv-skills">
+    <section class="cv-section" id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills</h2>
+      <dl class="cv-body cv-rows">
         {skillGroups.map((group) => (
           <div>
             <dt>{group.label}</dt>
